@@ -1,0 +1,22 @@
+#:schema node_modules/wrangler/config-schema.json
+# Homepage for tonka.se. Cloudflare serves the files in public/.
+# The small Worker in src/index.js sends www.tonka.se to tonka.se.
+name = "tonka-se"
+main = "src/index.js"
+compatibility_date = "2026-10-01"
+
+# Only the tonka.se addresses; no *.workers.dev address.
+workers_dev = false
+
+# Wrangler makes the DNS records and the certificates.
+# Keep this above [assets]: a key after a [table] header belongs to that table.
+routes = [
+  { pattern = "tonka.se", custom_domain = true },
+  { pattern = "www.tonka.se", custom_domain = true }
+]
+
+[assets]
+directory = "./public"
+binding = "ASSETS"
+# The Worker must run first, or www.tonka.se/ gets index.html and no redirect.
+run_worker_first = true

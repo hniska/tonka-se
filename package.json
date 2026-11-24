@@ -1,0 +1,16 @@
+{
+  "name": "tonka-se",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test",
+    "check-links": "node scripts/check_links.mjs",
+    "check-layout": "node scripts/check_layout.mjs",
+    "build-absinthe": "node scripts/build_absinthe.mjs",
+    "dev": "wrangler dev",
+    "deploy": "node --test && node scripts/check_layout.mjs && wrangler deploy"
+  },
+  "devDependencies": {
+    "wrangler": "4.151.3"
+  }
+}

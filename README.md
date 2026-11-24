@@ -1,0 +1,61 @@
+# tonka.se
+
+Live site: https://tonka.se
+
+The homepage for tonka.se. It links to these projects:
+
+- Kolla din bostad: https://bostad.tonka.se (folder `../kolla-bostad`)
+- Skogskartan: https://skogskartan.tonka.se (folder `../skogskartan`)
+- Skoterväder: https://skoter.tonka.se (folder `../../smhi-skotervader`, Cloudflare Pages)
+- Trafikverket MCP: https://trafikverket-mcp-worker.hakan-3a6.workers.dev/mcp
+- SMHI MCP: https://smhi-mcp.hakan-3a6.workers.dev/mcp
+
+It also has one page of its own:
+
+- Absinthe 1891: https://tonka.se/absinthe/ (English) and https://tonka.se/absinthe/sv/ (Swedish), the absinthe chapter of J. Fritsch, 1891
+
+## Absinthe pages
+
+- There is one complete page per language: `public/absinthe/index.html` (English) and `public/absinthe/sv/index.html` (Swedish). Each page links to the other at the top. Do not hide one language with CSS or JavaScript on a shared page: readers did not find the Swedish text behind a small switch.
+- Do not edit the pages by hand. Change the data in `scripts/absinthe/data.mjs` or the text in `scripts/build_absinthe.mjs`, then run `npm run build-absinthe`. A test fails if the pages are not up to date.
+- Every quantity in `data.mjs` was read from the Gallica scan (`public/absinthe/scans/s<page>.jpg`). Gallica's OCR text and the 2004 transcription have wrong numbers. Do not copy a number from them; check the scan. `test/absinthe.test.js` holds the values that other versions have wrong.
+- Gallica allows non-commercial reuse with the credit "Source gallica.bnf.fr / BnF". Keep that credit on the page.
+
+## How it works
+
+- Cloudflare serves the files in `public/`. The page is one HTML file with inline CSS. It does not load external scripts or fonts.
+- The Worker in `src/index.js` runs first for each request. It sends `www.tonka.se` to `https://tonka.se` with a 301 redirect. It keeps the path and the query. It sends all other requests to the static files.
+- `run_worker_first = true` in `wrangler.toml` is necessary. If you remove it, `www.tonka.se/` shows the page and does not redirect.
+- `public/_headers` sets `Cache-Control: no-cache` on the page, so a new version reaches people at once.
+
+## Commands
+
+```sh
+npm install                        # one time: installs wrangler
+npm test                           # unit tests: the redirect, and the absinthe page and its verified numbers
+npm run build-absinthe             # writes public/absinthe/index.html (en) and public/absinthe/sv/index.html from scripts/absinthe/data.mjs
+npm run check-layout               # headless Chrome: the pages must not be wider than a phone screen (320, 360, 390 px)
+mise exec -- npm run deploy        # runs test and check-layout, then deploys; credentials come from ../mise.local.toml
+npm run check-links                # after deploy: all links and MCP addresses on the page must answer
+```
+
+Right after a deploy, a new page can give 404 for some seconds before Cloudflare serves it. If `check-links` fails on a page you just added, wait a moment and run it again.
+
+`check-layout` uses Google Chrome in `/Applications`. Set `CHROME_PATH` to use a different Chrome. Set `SCREENSHOT_DIR` to save a phone screenshot for each width.
+
+Do not use `chrome --headless --window-size=390,...` to look at the phone layout. Headless Chrome has a minimum window width of approximately 500 px, so the screenshot shows a cut desktop layout.
+
+## Add a project
+
+1. Add a card in `public/index.html`.
+2. Deploy.
+3. Run `npm run check-links`.
+
+## Cloudflare setup
+
+- `workers_dev = false`, so the site has no `*.workers.dev` address.
+- `tonka.se` and `www.tonka.se` are custom domains in `wrangler.toml`. Wrangler makes the DNS records. Keep `routes` above `[assets]`.
+- A custom domain fails if a different DNS record exists for the same name. On 2026-11-24 we deleted the old A records (46.21.104.77) for `tonka.se` and `www.tonka.se`.
+- On 2026-11-24 we deleted the Access app "SSH". It was on `tonka.se` and had no policies, so nobody could open the site.
+- `skoter.tonka.se` is a custom domain of the Pages project `smhi-skotervader`, with a CNAME to `smhi-skotervader.pages.dev`. The Access app "Skoterväder admin" also protects `skoter.tonka.se/admin` and `skoter.tonka.se/api/admin`.
+- The `*.tonka.se` wildcard A record still goes to the old server, so an unknown subdomain gives error 522.

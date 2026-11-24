@@ -1,0 +1,13 @@
+# Always check the page against the server, so a new version reaches people at once.
+/
+  Cache-Control: no-cache
+/index.html
+  Cache-Control: no-cache
+/absinthe/
+  Cache-Control: no-cache
+/absinthe/index.html
+  Cache-Control: no-cache
+/absinthe/sv/
+  Cache-Control: no-cache
+/absinthe/sv/index.html
+  Cache-Control: no-cache
