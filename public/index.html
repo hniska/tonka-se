@@ -51,7 +51,11 @@
   .section-note { margin: 0 0 14px; color: var(--muted); font-size: 0.95rem; }
   /* minmax(0, 1fr): a long code line must not make the column wider than the screen. */
   .grid { display: grid; gap: 12px; grid-template-columns: minmax(0, 1fr); }
-  @media (min-width: 640px) { .grid.projects { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  @media (min-width: 640px) {
+    .grid.projects { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .grid.code { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  .card .host { overflow-wrap: anywhere; }
   .card {
     display: flex;
     flex-direction: column;
@@ -146,6 +150,22 @@
       <p>The absinthe chapter of a French distilling handbook from 1891: Pontarlier and ten other recipes, translated and checked against the original scan.</p>
       <span class="host"><a href="/absinthe/">In English →</a> &nbsp; <a href="/absinthe/sv/" hreflang="sv" lang="sv">På svenska →</a></span>
     </div>
+  </div>
+
+  <h2>Code on GitHub</h2>
+  <div class="grid code">
+    <a class="card" href="https://github.com/hniska/audio-geolocation-public">
+      <span class="emoji" aria-hidden="true">🛩️</span>
+      <h3>Audio geolocation <span class="tag">EN</span></h3>
+      <p>Find where a sound recording was made from the Doppler curves of passing aircraft and public ADS-B flight tracks. A replication of colsto's video.</p>
+      <span class="host">github.com/hniska/audio-geolocation-public →</span>
+    </a>
+    <a class="card" href="https://github.com/hniska/smhi-esp32-display">
+      <span class="emoji" aria-hidden="true">🌦️</span>
+      <h3>SMHI weather panel <span class="tag">SV</span></h3>
+      <p>A small ESP32 touch display that shows a 31-hour SMHI meteogram and an hour table. It gets the forecast from the SMHI MCP server below.</p>
+      <span class="host">github.com/hniska/smhi-esp32-display →</span>
+    </a>
   </div>
 
   <h2>For AI assistants</h2>
