@@ -11,6 +11,7 @@ The homepage for tonka.se. It links to these projects:
 - SMHI MCP: https://smhi-mcp.hakan-3a6.workers.dev/mcp
 - Audio geolocation (section "Code on GitHub"): https://github.com/hniska/audio-geolocation-public (folder `~/code/audio-geolocation-public`)
 - SMHI weather panel (section "Code on GitHub"): https://github.com/hniska/smhi-esp32-display (folder `~/code/smhi-esp32-display`)
+- HopTrace (section "Code on GitHub"): https://github.com/hniska/hoptrace (folder `~/code/hoptrace`)
 
 It also has pages of its own:
 
