@@ -11,3 +11,7 @@
   Cache-Control: no-cache
 /absinthe/sv/index.html
   Cache-Control: no-cache
+/eclipse-gambit/
+  Cache-Control: no-cache
+/eclipse-gambit/index.html
+  Cache-Control: no-cache

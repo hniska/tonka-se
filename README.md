@@ -12,9 +12,10 @@ The homepage for tonka.se. It links to these projects:
 - Audio geolocation (section "Code on GitHub"): https://github.com/hniska/audio-geolocation-public (folder `~/code/audio-geolocation-public`)
 - SMHI weather panel (section "Code on GitHub"): https://github.com/hniska/smhi-esp32-display (folder `~/code/smhi-esp32-display`)
 
-It also has one page of its own:
+It also has pages of its own:
 
 - Absinthe 1891: https://tonka.se/absinthe/ (English) and https://tonka.se/absinthe/sv/ (Swedish), the absinthe chapter of J. Fritsch, 1891
+- Eclipse Gambit (section "Games"): https://tonka.se/eclipse-gambit/, a browser game. Code: https://github.com/hniska/eclipse-gambit
 
 ## Absinthe pages
 
@@ -61,3 +62,10 @@ Do not use `chrome --headless --window-size=390,...` to look at the phone layout
 - On 2026-11-24 we deleted the Access app "SSH". It was on `tonka.se` and had no policies, so nobody could open the site.
 - `skoter.tonka.se` is a custom domain of the Pages project `smhi-skotervader`, with a CNAME to `smhi-skotervader.pages.dev`. The Access app "Skoterväder admin" also protects `skoter.tonka.se/admin` and `skoter.tonka.se/api/admin`.
 - The `*.tonka.se` wildcard A record still goes to the old server, so an unknown subdomain gives error 522.
+
+## Eclipse Gambit page
+
+- `public/eclipse-gambit/index.html` is a copy of `dist/index.html` from the game repo (`~/code/archon-web-version`). Do not edit it here.
+- To update: run `npm run build` in the game repo, copy `dist/index.html` to `public/eclipse-gambit/index.html`, then deploy.
+- The page loads three.js from cdn.jsdelivr.net and fonts from Google Fonts. The homepage still loads no external scripts or fonts.
+- The public GitHub repo is a clean snapshot with a fresh history, made from the folder `~/code/eclipse-gambit-public`.

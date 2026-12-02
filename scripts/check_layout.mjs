@@ -6,7 +6,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 
 const CHROME = process.env.CHROME_PATH || "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome";
-const PAGES = ["../public/index.html", "../public/absinthe/index.html", "../public/absinthe/sv/index.html"].map((p) => new URL(p, import.meta.url).href);
+const PAGES = ["../public/index.html", "../public/absinthe/index.html", "../public/absinthe/sv/index.html", "../public/eclipse-gambit/index.html"].map((p) => new URL(p, import.meta.url).href);
 const WIDTHS = [320, 360, 390];
 
 const profile = await mkdtemp(join(tmpdir(), "tonka-layout-"));
