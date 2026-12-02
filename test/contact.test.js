@@ -22,3 +22,8 @@ test("the page script builds a mailto link from the contact span", () => {
   assert.match(html, /\[data-u\]/);
   assert.match(html, /"mailto:"/);
 });
+
+test("the footer link uses the page accent color, not the default browser blue", () => {
+  const style = html.match(/<style>([\s\S]*?)<\/style>/)[1];
+  assert.match(style, /footer a\s*\{[^}]*color:\s*var\(--accent\)/);
+});
