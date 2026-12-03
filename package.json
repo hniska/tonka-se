@@ -4,11 +4,11 @@
   "type": "module",
   "scripts": {
     "test": "node --test",
-    "check-links": "node scripts/check_links.mjs",
     "check-layout": "node scripts/check_layout.mjs",
+    "check": "node --test && node scripts/check_layout.mjs",
+    "check-links": "node scripts/check_links.mjs",
     "build-absinthe": "node scripts/build_absinthe.mjs",
-    "dev": "wrangler dev",
-    "deploy": "node --test && node scripts/check_layout.mjs && wrangler deploy"
+    "dev": "wrangler dev"
   },
   "devDependencies": {
     "wrangler": "4.151.3"

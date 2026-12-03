@@ -41,9 +41,17 @@ npm install                        # one time: installs wrangler
 npm test                           # unit tests: the redirect, and the absinthe page and its verified numbers
 npm run build-absinthe             # writes public/absinthe/index.html (en) and public/absinthe/sv/index.html from scripts/absinthe/data.mjs
 npm run check-layout               # headless Chrome: the pages must not be wider than a phone screen (320, 360, 390 px)
-mise exec -- npm run deploy        # runs test and check-layout, then deploys; credentials come from ../mise.local.toml
+npm run check                      # test and check-layout; run this before you push
 npm run check-links                # after deploy: all links and MCP addresses on the page must answer
 ```
+
+## Deploy
+
+Cloudflare Workers Builds deploys the site. When you push to `main` on GitHub (https://github.com/hniska/tonka-se), Cloudflare runs `npm test && npx wrangler deploy`. Do not deploy from your computer with `wrangler deploy`: then the live site and GitHub can be different.
+
+- Run `npm run check` before you push. The build cannot run `check-layout`, because the build has no Chrome.
+- If the tests fail, Cloudflare does not deploy. The live site keeps the last good version.
+- To see the builds: `npx cf builds list c1b7c8ec684444bf97e90a984663b207` (the Worker tag of tonka-se), or the dashboard: Workers & Pages > tonka-se > Deployments.
 
 Right after a deploy, a new page can give 404 for some seconds before Cloudflare serves it. If `check-links` fails on a page you just added, wait a moment and run it again.
 
@@ -54,8 +62,8 @@ Do not use `chrome --headless --window-size=390,...` to look at the phone layout
 ## Add a project
 
 1. Add a card in `public/index.html`.
-2. Deploy.
-3. Run `npm run check-links`.
+2. Run `npm run check`, then push to `main`.
+3. When the build is done, run `npm run check-links`.
 
 ## Cloudflare setup
 
@@ -69,6 +77,6 @@ Do not use `chrome --headless --window-size=390,...` to look at the phone layout
 ## Eclipse Gambit page
 
 - `public/eclipse-gambit/index.html` is a copy of `dist/index.html` from the game repo (`~/code/archon-web-version`). Do not edit it here.
-- To update: run `npm run build` in the game repo, copy `dist/index.html` to `public/eclipse-gambit/index.html`, then deploy.
+- To update: run `npm run build` in the game repo, copy `dist/index.html` to `public/eclipse-gambit/index.html`, then push to `main`.
 - The page loads three.js from cdn.jsdelivr.net and fonts from Google Fonts. The homepage still loads no external scripts or fonts.
 - The public GitHub repo is a clean snapshot with a fresh history, made from the folder `~/code/eclipse-gambit-public`.
