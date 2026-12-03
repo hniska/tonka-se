@@ -42,6 +42,7 @@ npm test                           # unit tests: the redirect, and the absinthe 
 npm run build-absinthe             # writes public/absinthe/index.html (en) and public/absinthe/sv/index.html from scripts/absinthe/data.mjs
 npm run check-layout               # headless Chrome: the pages must not be wider than a phone screen (320, 360, 390 px)
 npm run check                      # test and check-layout; run this before you push
+npm run make-images                # new screenshots in public/img/ and a new public/og.jpg (needs cwebp: brew install webp)
 npm run check-links                # after deploy: all links and MCP addresses on the page must answer
 ```
 
@@ -58,6 +59,14 @@ Right after a deploy, a new page can give 404 for some seconds before Cloudflare
 `check-layout` uses Google Chrome in `/Applications`. Set `CHROME_PATH` to use a different Chrome. Set `SCREENSHOT_DIR` to save a phone screenshot for each width.
 
 Do not use `chrome --headless --window-size=390,...` to look at the phone layout. Headless Chrome has a minimum window width of approximately 500 px, so the screenshot shows a cut desktop layout.
+
+## Screenshots and link preview
+
+- The cards for Kolla din bostad, Skogskartan, Skoterväder and Eclipse Gambit show a screenshot from `public/img/<name>.webp` (800 x 500). The other cards show an emoji.
+- `public/og.jpg` (1200 x 630) is the image that chat apps and social sites show for a link to tonka.se. `scripts/og.html` is its layout; it uses three of the screenshots.
+- `npm run make-images` opens the live apps in headless Chrome and makes all the images again. To make only some: `npm run make-images -- skoter og`. Look at the new images before you push.
+- The bostad screenshot shows the report for "Nygatan 50, Skellefteå", the first example address on that page. Do not use a private home.
+- The screenshots are decoration, so `alt=""`: the card text tells what the project is. `test/images.test.js` checks that each image exists, is less than 100 KB and has the correct `width` and `height`.
 
 ## Add a project
 

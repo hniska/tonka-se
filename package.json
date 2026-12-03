@@ -8,6 +8,7 @@
     "check": "node --test && node scripts/check_layout.mjs",
     "check-links": "node scripts/check_links.mjs",
     "build-absinthe": "node scripts/build_absinthe.mjs",
+    "make-images": "node scripts/make_images.mjs",
     "dev": "wrangler dev"
   },
   "devDependencies": {

@@ -6,6 +6,15 @@
 <title>tonka.se</title>
 <meta name="description" content="Small web projects from Skellefteå: maps, house reports, snowmobile weather and MCP servers for AI assistants.">
 <meta name="author" content="Håkan Niska">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tonka.se/">
+<meta property="og:title" content="tonka.se: small projects by Håkan Niska">
+<meta property="og:description" content="Small web projects from Skellefteå: maps, house reports, snowmobile weather, a game and MCP servers for AI assistants.">
+<meta property="og:image" content="https://tonka.se/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="tonka.se, small projects from Skellefteå by Håkan Niska, with screenshots of Skoterväder, Kolla din bostad and Skogskartan.">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <style>
   :root {
@@ -71,6 +80,35 @@
   a.card:hover, a.card:focus-visible { border-color: var(--accent); transform: translateY(-2px); }
   a.card:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
   .card .emoji { font-size: 1.6rem; line-height: 1; }
+  /* A screenshot fills the top of the card, edge to edge. The card has 18px padding and a 1px border. */
+  .card .shot {
+    display: block;
+    width: calc(100% + 36px);
+    max-width: none;
+    height: auto;
+    aspect-ratio: 16 / 10;
+    margin: -18px -18px 14px;
+    object-fit: cover;
+    object-position: top left;
+    border-radius: 11px 11px 0 0;
+    border-bottom: 1px solid var(--border);
+    background: var(--code-bg);
+  }
+  .card .shot + h3 { margin-top: 0; }
+  /* A wide card (one in its row) has the screenshot on the left side on a large screen. */
+  @media (min-width: 640px) {
+    .card.wide { display: grid; grid-template-columns: 2fr 3fr; grid-template-rows: auto 1fr auto; column-gap: 18px; }
+    .card.wide .shot {
+      grid-row: 1 / -1;
+      width: calc(100% + 18px);
+      height: calc(100% + 36px);
+      aspect-ratio: auto;
+      margin: -18px 0 -18px -18px;
+      border-radius: 11px 0 0 11px;
+      border-bottom: 0;
+      border-right: 1px solid var(--border);
+    }
+  }
   .card h3 { margin: 12px 0 4px; font-size: 1.1rem; }
   .card p { margin: 0; color: var(--muted); font-size: 0.95rem; flex: 1; }
   .card .host { margin-top: 14px; font-size: 0.85rem; color: var(--accent); font-weight: 500; }
@@ -126,19 +164,19 @@
   <h2>Projects</h2>
   <div class="grid projects">
     <a class="card" href="https://bostad.tonka.se">
-      <span class="emoji" aria-hidden="true">🏠</span>
+      <img class="shot" src="/img/bostad.webp" width="800" height="500" alt="" decoding="async">
       <h3>Kolla din bostad <span class="tag">SV</span></h3>
       <p>Search an address in Skellefteå and get a report: cloudburst flooding, radon, soil, zoning plans and what will change near the house.</p>
       <span class="host">bostad.tonka.se →</span>
     </a>
     <a class="card" href="https://skogskartan.tonka.se">
-      <span class="emoji" aria-hidden="true">🍄</span>
+      <img class="shot" src="/img/skogskartan.webp" width="800" height="500" alt="" decoding="async">
       <h3>Skogskartan <span class="tag">SV</span></h3>
       <p>A map of Skellefteå that shows forest where chanterelles usually grow and bogs where cloudberries can grow.</p>
       <span class="host">skogskartan.tonka.se →</span>
     </a>
     <a class="card" href="https://skoter.tonka.se">
-      <span class="emoji" aria-hidden="true">❄️</span>
+      <img class="shot" src="/img/skoter.webp" width="800" height="500" alt="" decoding="async">
       <h3>Skoterväder <span class="tag">SV</span></h3>
       <p>Weather for snowmobile trips: forecasts from SMHI and Yr, side by side, for the places you choose.</p>
       <span class="host">skoter.tonka.se →</span>
@@ -147,8 +185,8 @@
 
   <h2>Games</h2>
   <div class="grid">
-    <div class="card">
-      <span class="emoji" aria-hidden="true">🌗</span>
+    <div class="card wide">
+      <img class="shot" src="/img/eclipse-gambit.webp" width="800" height="500" alt="" loading="lazy" decoding="async">
       <h3>Eclipse Gambit <span class="tag">EN</span></h3>
       <p>A strategy and action game in the browser. Dawn and Dusk fight on a 9 by 9 board. When a piece attacks, the fight is a real-time duel in a 3D arena. Play against the AI, with a friend on one device, or in the Duel Rush arcade mode. Works on desktop and phone. It is based on the old C64 game Archon. I let Claude Opus 5.5 make all of it with almost no steering from me, to see what it can do alone.</p>
       <span class="host"><a href="/eclipse-gambit/">Play →</a> &nbsp; <a href="https://github.com/hniska/eclipse-gambit">Code on GitHub →</a></span>
