@@ -75,3 +75,14 @@ test("the link preview tags point to a 1200 x 630 JPEG on tonka.se", () => {
   assert.deepEqual(jpegSize(buf), { width: 1200, height: 630 });
   assert.ok(buf.length < 300_000, "og.jpg is larger than 300 KB");
 });
+
+test("each screenshot clip is 16:10, like the card image, and inside the browser window", async () => {
+  const { SHOTS, VIEW, CARD } = await import("../scripts/make_images.mjs");
+  for (const { name, clip } of SHOTS) {
+    if (!clip) continue;
+    // A different shape would be stretched when cwebp makes it 800 x 500.
+    assert.equal(clip.width * CARD.height, clip.height * CARD.width, `${name}: clip is not 16:10`);
+    assert.ok(clip.x >= 0 && clip.y >= 0, `${name}: clip starts outside the window`);
+    assert.ok(clip.x + clip.width <= VIEW.width && clip.y + clip.height <= VIEW.height, `${name}: clip ends outside the window`);
+  }
+});

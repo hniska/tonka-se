@@ -65,6 +65,7 @@ Do not use `chrome --headless --window-size=390,...` to look at the phone layout
 - The cards for Kolla din bostad, Skogskartan, Skoterväder and Eclipse Gambit show a screenshot from `public/img/<name>.webp` (800 x 500). The other cards show an emoji.
 - `public/og.jpg` (1200 x 630) is the image that chat apps and social sites show for a link to tonka.se. `scripts/og.html` is its layout; it uses three of the screenshots.
 - `npm run make-images` opens the live apps in headless Chrome and makes all the images again. To make only some: `npm run make-images -- skoter og`. Look at the new images before you push.
+- On a desktop a card is only about 230 px wide, so a screenshot of a full page is too small to read. For bostad, Skogskartan and Skoterväder, `clip` in `SHOTS` (`scripts/make_images.mjs`) selects one detail of the page (16:10). Chrome renders at 2x, so the text stays sharp. If an app changes its layout, look at the new image and move the clip.
 - The bostad screenshot shows the report for "Nygatan 50, Skellefteå", the first example address on that page. Do not use a private home.
 - The screenshots are decoration, so `alt=""`: the card text tells what the project is. `test/images.test.js` checks that each image exists, is less than 100 KB and has the correct `width` and `height`.
 
