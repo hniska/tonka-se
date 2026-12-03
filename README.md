@@ -78,6 +78,8 @@ Do not use `chrome --headless --window-size=390,...` to look at the phone layout
 ## Cloudflare setup
 
 - `workers_dev = false`, so the site has no `*.workers.dev` address.
+- Workers Builds (2026-12-03): the Worker `tonka-se` (tag `c1b7c8ec684444bf97e90a984663b207`) builds from `hniska/tonka-se`, branch `main`. Previews are off. The build token is "Workers Builds - 2026-12-03 19:38". See the settings with `npx cf builds workers get <tag>`, and change them with `npx cf builds workers edit`.
+- If Settings > Builds says "This project is disconnected from your Git account", a push does not start a build, but a manual build (`npx cf builds create <tag> --branch main`) still works. To fix it, click **Manage** next to the Git repository on that page and approve the Cloudflare Workers and Pages GitHub App.
 - `tonka.se` and `www.tonka.se` are custom domains in `wrangler.toml`. Wrangler makes the DNS records. Keep `routes` above `[assets]`.
 - A custom domain fails if a different DNS record exists for the same name. On 2026-11-24 we deleted the old A records (46.21.104.77) for `tonka.se` and `www.tonka.se`.
 - On 2026-11-24 we deleted the Access app "SSH". It was on `tonka.se` and had no policies, so nobody could open the site.
