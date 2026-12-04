@@ -14,6 +14,7 @@ The homepage for tonka.se. It links to these projects:
 - HopTrace (section "Code on GitHub"): https://github.com/hniska/hoptrace (folder `~/code/hoptrace`)
 - RecordMeeting (section "Code on GitHub"): https://github.com/hniska/record-meeting-public. Do not link the private repo `hniska/record-meeting`. `scripts/publish-public.sh` in `~/code/record-meeting` makes the public repo; do not edit it by hand.
 - Dayblink (section "Code on GitHub"): https://github.com/hniska/dayblink (folder `~/code/dayblink`)
+- SMS Backup (section "Code on GitHub"): https://github.com/hniska/sms-backup (folder `~/code/sms-backup`)
 
 It also has pages of its own:
 
