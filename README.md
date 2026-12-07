@@ -44,6 +44,7 @@ npm run build-absinthe             # writes public/absinthe/index.html (en) and 
 npm run check-layout               # headless Chrome: the pages must not be wider than a phone screen (320, 360, 390 px)
 npm run check                      # test and check-layout; run this before you push
 npm run make-images                # new screenshots in public/img/ and a new public/og.jpg (needs cwebp: brew install webp)
+npm run make-code-images           # new thumbnails in public/img/code/ from the README images on GitHub (needs cwebp)
 npm run check-links                # after deploy: all links and MCP addresses on the page must answer
 ```
 
@@ -63,7 +64,9 @@ Do not use `chrome --headless --window-size=390,...` to look at the phone layout
 
 ## Screenshots and link preview
 
-- The cards for Kolla din bostad, Skogskartan, Skoterväder and Eclipse Gambit show a screenshot from `public/img/<name>.webp` (800 x 500). The other items are rows in a plain list, with no image.
+- The cards for Kolla din bostad, Skogskartan, Skoterväder and Eclipse Gambit show a screenshot from `public/img/<name>.webp` (800 x 500). The other items are rows in a plain list.
+- Each row in "Code on GitHub" has a thumbnail from `public/img/code/<name>.webp` (480 x 360, 4:3). The image comes from the README of the project on GitHub. `npm run make-code-images` downloads the images again and makes the thumbnails. To make only some: `npm run make-code-images -- hoptrace dayblink`. `crop` in `CODE_SHOTS` (`scripts/code_images.mjs`) selects one detail of each image. Use a detail that a person can see at 160 px, not a full window. If a project gets a new screenshot, change `path` and `crop`, then look at the new thumbnail.
+- The thumbnail is a link to the repo with `tabindex="-1"` and `aria-hidden="true"`: the name of the project is the link for keyboard and screen reader users.
 - `public/og.jpg` (1200 x 630) is the image that chat apps and social sites show for a link to tonka.se. `scripts/og.html` is its layout; it uses three of the screenshots.
 - `npm run make-images` opens the live apps in headless Chrome and makes all the images again. To make only some: `npm run make-images -- skoter og`. Look at the new images before you push.
 - On a desktop a card is only about 230 px wide, so a screenshot of a full page is too small to read. For bostad, Skogskartan and Skoterväder, `clip` in `SHOTS` (`scripts/make_images.mjs`) selects one detail of the page (16:10). Chrome renders at 2x, so the text stays sharp. If an app changes its layout, look at the new image and move the clip.
@@ -73,8 +76,8 @@ Do not use `chrome --headless --window-size=390,...` to look at the phone layout
 ## Add a project
 
 1. Add a card or a list row in `public/index.html`. Obey these rules:
-   - Use a card only for a project with a screenshot.
-   - Make all other items rows in a `<ul class="list">`.
+   - Use a card only for a live app or a game, with a screenshot.
+   - Make all other items rows in a `<ul class="list">`. A code project row has a thumbnail (see "Screenshots and link preview").
    - Do not use emoji.
    - Mark only a Swedish project ("in Swedish"). English is the default.
    - Do not write how the site is made or where it is hosted.

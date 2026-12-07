@@ -86,3 +86,17 @@ test("each screenshot clip is 16:10, like the card image, and inside the browser
     assert.ok(clip.x + clip.width <= VIEW.width && clip.y + clip.height <= VIEW.height, `${name}: clip ends outside the window`);
   }
 });
+
+test("each code project row has a 4:3 thumbnail from its GitHub README", async () => {
+  const { CODE_SHOTS, THUMB } = await import("../scripts/code_images.mjs");
+  assert.equal(THUMB.width * 3, THUMB.height * 4, "THUMB is not 4:3");
+  for (const { name, repo, crop } of CODE_SHOTS) {
+    // A different shape would be stretched when cwebp makes it THUMB size.
+    assert.equal(crop.width * THUMB.height, crop.height * THUMB.width, `${name}: crop is not 4:3`);
+    const tag = images.find((t) => attr(t, "src") === `/img/code/${name}.webp`);
+    assert.ok(tag, `no <img> for /img/code/${name}.webp`);
+    assert.match(attr(tag, "class") || "", /\bthumb\b/, `${name}: img needs class="thumb"`);
+    assert.ok(html.includes(`href="https://github.com/hniska/${repo}"`), `${name}: no link to ${repo}`);
+  }
+  assert.equal(CODE_SHOTS.length, 6);
+});

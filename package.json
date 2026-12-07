@@ -9,7 +9,8 @@
     "check-links": "node scripts/check_links.mjs",
     "build-absinthe": "node scripts/build_absinthe.mjs",
     "make-images": "node scripts/make_images.mjs",
-    "dev": "wrangler dev"
+    "dev": "wrangler dev",
+    "make-code-images": "node scripts/code_images.mjs"
   },
   "devDependencies": {
     "wrangler": "4.151.3"

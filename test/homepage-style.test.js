@@ -38,7 +38,7 @@ function blocks(tagRe, closeTag) {
   return [...body.matchAll(tagRe)].map((m) => body.slice(m.index, body.indexOf(closeTag, m.index) + closeTag.length));
 }
 
-test("only an item with a screenshot is a card", () => {
+test("only a live app or the game is a card, and each card has a screenshot", () => {
   const cards = [...body.matchAll(/<(a|div)\b[^>]*class="[^"]*\bcard\b[^"]*"[^>]*>/g)].map((m) =>
     body.slice(m.index, body.indexOf(`</${m[1]}>`, m.index)),
   );
@@ -49,7 +49,7 @@ test("only an item with a screenshot is a card", () => {
   }
 });
 
-test("items with no screenshot are rows in a plain list", () => {
+test("the book, the code projects and the MCP servers are rows in a plain list", () => {
   const lists = blocks(/<ul class="list">/g, "</ul>");
   const items = lists.flatMap((l) => [...l.matchAll(/<li\b[\s\S]*?<\/li>/g)].map((m) => m[0]));
   const expect = [
@@ -104,4 +104,13 @@ test("links in the list rows use the accent color", () => {
 
 test("the Swedish marker does not break between 'in' and 'Swedish'", () => {
   assert.match(style, /\.lang\s*\{[^}]*white-space:\s*nowrap/);
+});
+
+test("a thumbnail in a list row is a link that keyboard and screen reader users skip (the name is the link)", () => {
+  const thumbs = [...body.matchAll(/<a\b[^>]*>\s*<img class="thumb"/g)].map((m) => m[0]);
+  assert.equal(thumbs.length, 6);
+  for (const t of thumbs) {
+    assert.match(t, /tabindex="-1"/);
+    assert.match(t, /aria-hidden="true"/);
+  }
 });
