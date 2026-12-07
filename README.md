@@ -39,7 +39,7 @@ It also has pages of its own:
 
 ```sh
 npm install                        # one time: installs wrangler
-npm test                           # unit tests: the redirect, and the absinthe page and its verified numbers
+npm test                           # unit tests: the redirect, the absinthe page and its verified numbers, and the homepage style rules
 npm run build-absinthe             # writes public/absinthe/index.html (en) and public/absinthe/sv/index.html from scripts/absinthe/data.mjs
 npm run check-layout               # headless Chrome: the pages must not be wider than a phone screen (320, 360, 390 px)
 npm run check                      # test and check-layout; run this before you push
@@ -63,7 +63,7 @@ Do not use `chrome --headless --window-size=390,...` to look at the phone layout
 
 ## Screenshots and link preview
 
-- The cards for Kolla din bostad, Skogskartan, Skoterväder and Eclipse Gambit show a screenshot from `public/img/<name>.webp` (800 x 500). The other cards show an emoji.
+- The cards for Kolla din bostad, Skogskartan, Skoterväder and Eclipse Gambit show a screenshot from `public/img/<name>.webp` (800 x 500). The other items are rows in a plain list, with no image.
 - `public/og.jpg` (1200 x 630) is the image that chat apps and social sites show for a link to tonka.se. `scripts/og.html` is its layout; it uses three of the screenshots.
 - `npm run make-images` opens the live apps in headless Chrome and makes all the images again. To make only some: `npm run make-images -- skoter og`. Look at the new images before you push.
 - On a desktop a card is only about 230 px wide, so a screenshot of a full page is too small to read. For bostad, Skogskartan and Skoterväder, `clip` in `SHOTS` (`scripts/make_images.mjs`) selects one detail of the page (16:10). Chrome renders at 2x, so the text stays sharp. If an app changes its layout, look at the new image and move the clip.
@@ -72,7 +72,14 @@ Do not use `chrome --headless --window-size=390,...` to look at the phone layout
 
 ## Add a project
 
-1. Add a card in `public/index.html`.
+1. Add a card or a list row in `public/index.html`. Obey these rules:
+   - Use a card only for a project with a screenshot.
+   - Make all other items rows in a `<ul class="list">`.
+   - Do not use emoji.
+   - Mark only a Swedish project ("in Swedish"). English is the default.
+   - Do not write how the site is made or where it is hosted.
+   - Nothing moves on hover.
+   - `test/homepage-style.test.js` checks these rules.
 2. Run `npm run check`, then push to `main`.
 3. When the build is done, run `npm run check-links`.
 

@@ -50,20 +50,12 @@
   main { max-width: 760px; margin: 0 auto; padding: 56px 16px 40px; }
   header h1 { margin: 0; font-size: 2.2rem; letter-spacing: -0.02em; }
   header p { margin: 8px 0 0; color: var(--muted); max-width: 34em; }
-  h2 {
-    margin: 48px 0 6px;
-    font-size: 0.8rem;
-    font-weight: 600;
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
-    color: var(--muted);
-  }
+  h2 { margin: 48px 0 12px; font-size: 1.25rem; font-weight: 600; color: var(--text); }
   .section-note { margin: 0 0 14px; color: var(--muted); font-size: 0.95rem; }
   /* minmax(0, 1fr): a long code line must not make the column wider than the screen. */
   .grid { display: grid; gap: 12px; grid-template-columns: minmax(0, 1fr); }
   @media (min-width: 640px) {
     .grid.projects { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-    .grid.code { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   }
   .card .host { overflow-wrap: anywhere; }
   .card {
@@ -75,11 +67,10 @@
     padding: 18px;
     color: inherit;
     text-decoration: none;
-    transition: border-color 0.15s, transform 0.15s;
+    transition: border-color 0.15s;
   }
-  a.card:hover, a.card:focus-visible { border-color: var(--accent); transform: translateY(-2px); }
+  a.card:hover, a.card:focus-visible { border-color: var(--accent); }
   a.card:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-  .card .emoji { font-size: 1.6rem; line-height: 1; }
   /* A screenshot fills the top of the card, edge to edge. The card has 18px padding and a 1px border. */
   .card .shot {
     display: block;
@@ -114,18 +105,16 @@
   .card .host { margin-top: 14px; font-size: 0.85rem; color: var(--accent); font-weight: 500; }
   .card .host a { color: inherit; text-decoration: none; }
   .card .host a:hover, .card .host a:focus-visible { text-decoration: underline; }
-  .tag {
-    display: inline-block;
-    margin-left: 6px;
-    padding: 1px 7px;
-    border-radius: 999px;
-    background: var(--accent-soft);
-    color: var(--accent);
-    font-size: 0.72rem;
-    font-weight: 600;
-    vertical-align: 2px;
-  }
-  .mcp h3 { margin-top: 0; }
+  .lang { white-space: nowrap; font-weight: 400; font-size: 0.85rem; color: var(--muted); margin-left: 6px; }
+  .list { list-style: none; margin: 0; padding: 0; }
+  .list li { border-top: 1px solid var(--border); padding: 16px 0; }
+  .list li:last-child { border-bottom: 1px solid var(--border); }
+  .list h3 { margin: 0 0 4px; font-size: 1.05rem; }
+  .list p { margin: 0; color: var(--muted); font-size: 0.95rem; }
+  .list a { color: var(--accent); text-decoration: none; }
+  .list a:hover, .list a:focus-visible { text-decoration: underline; }
+  .list a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 2px; }
+  .list .links { margin-top: 8px; font-size: 0.9rem; font-weight: 500; }
   .endpoint { display: flex; gap: 8px; margin-top: 12px; align-items: stretch; }
   .endpoint code {
     flex: 1;
@@ -158,26 +147,26 @@
 <main>
   <header>
     <h1>tonka.se</h1>
-    <p>Small projects by Håkan Niska, from Skellefteå in the north of Sweden: web apps, a game, an old book, code on GitHub and MCP servers for AI assistants. The local apps use open data from the municipality, SMHI and Trafikverket.</p>
+    <p>Small projects by Håkan Niska, from Skellefteå in the north of Sweden. The local apps use open data from the municipality, SMHI and Trafikverket.</p>
   </header>
 
   <h2>Projects</h2>
   <div class="grid projects">
     <a class="card" href="https://bostad.tonka.se">
       <img class="shot" src="/img/bostad.webp" width="800" height="500" alt="" decoding="async">
-      <h3>Kolla din bostad <span class="tag">SV</span></h3>
+      <h3>Kolla din bostad <span class="lang">in Swedish</span></h3>
       <p>Search an address in Skellefteå and get a report: cloudburst flooding, radon, soil, zoning plans and what will change near the house.</p>
       <span class="host">bostad.tonka.se →</span>
     </a>
     <a class="card" href="https://skogskartan.tonka.se">
       <img class="shot" src="/img/skogskartan.webp" width="800" height="500" alt="" decoding="async">
-      <h3>Skogskartan <span class="tag">SV</span></h3>
+      <h3>Skogskartan <span class="lang">in Swedish</span></h3>
       <p>A map of Skellefteå that shows forest where chanterelles usually grow and bogs where cloudberries can grow.</p>
       <span class="host">skogskartan.tonka.se →</span>
     </a>
     <a class="card" href="https://skoter.tonka.se">
       <img class="shot" src="/img/skoter.webp" width="800" height="500" alt="" decoding="async">
-      <h3>Skoterväder <span class="tag">SV</span></h3>
+      <h3>Skoterväder <span class="lang">in Swedish</span></h3>
       <p>Weather for snowmobile trips: forecasts from SMHI and Yr, side by side, for the places you choose.</p>
       <span class="host">skoter.tonka.se →</span>
     </a>
@@ -187,84 +176,65 @@
   <div class="grid">
     <div class="card wide">
       <img class="shot" src="/img/eclipse-gambit.webp" width="800" height="500" alt="" loading="lazy" decoding="async">
-      <h3>Eclipse Gambit <span class="tag">EN</span></h3>
+      <h3>Eclipse Gambit</h3>
       <p>A strategy and action game in the browser. Dawn and Dusk fight on a 9 by 9 board. When a piece attacks, the fight is a real-time duel in a 3D arena. Play against the AI, with a friend on one device, or in the Duel Rush arcade mode. Works on desktop and phone. It is based on the old C64 game Archon. I let Claude Opus 5.5 make all of it with almost no steering from me, to see what it can do alone.</p>
       <span class="host"><a href="/eclipse-gambit/">Play →</a> &nbsp; <a href="https://github.com/hniska/eclipse-gambit">Code on GitHub →</a></span>
     </div>
   </div>
 
   <h2>From old books</h2>
-  <div class="grid">
-    <div class="card">
-      <span class="emoji" aria-hidden="true">🌿</span>
-      <h3>Absinthe 1891 <span class="tag">EN</span> <span class="tag">SV</span></h3>
-      <p>The absinthe chapter of a French distilling handbook from 1891: Pontarlier and ten other recipes, translated and checked against the original scan.</p>
-      <span class="host"><a href="/absinthe/">In English →</a> &nbsp; <a href="/absinthe/sv/" hreflang="sv" lang="sv">På svenska →</a></span>
-    </div>
-  </div>
+  <ul class="list">
+      <li>
+        <h3>Absinthe 1891</h3>
+        <p>The absinthe chapter of a French distilling handbook from 1891: Pontarlier and ten other recipes, translated and checked against the original scan.</p>
+        <p class="links"><a href="/absinthe/">In English →</a> &nbsp; <a href="/absinthe/sv/" hreflang="sv" lang="sv">På svenska →</a></p>
+      </li>
+  </ul>
 
   <h2>Code on GitHub</h2>
-  <div class="grid code">
-    <a class="card" href="https://github.com/hniska/audio-geolocation-public">
-      <span class="emoji" aria-hidden="true">🛩️</span>
-      <h3>Audio geolocation <span class="tag">EN</span></h3>
-      <p>Find where a sound recording was made from the Doppler curves of passing aircraft and public ADS-B flight tracks. A replication of colsto's video.</p>
-      <span class="host">github.com/hniska/audio-geolocation-public →</span>
-    </a>
-    <a class="card" href="https://github.com/hniska/smhi-esp32-display">
-      <span class="emoji" aria-hidden="true">🌦️</span>
-      <h3>SMHI weather panel <span class="tag">SV</span></h3>
-      <p>A small ESP32 touch display that shows a 31-hour SMHI meteogram and an hour table. It gets the forecast from the SMHI MCP server below.</p>
-      <span class="host">github.com/hniska/smhi-esp32-display →</span>
-    </a>
-    <a class="card" href="https://github.com/hniska/hoptrace">
-      <span class="emoji" aria-hidden="true">📡</span>
-      <h3>HopTrace <span class="tag">EN</span></h3>
-      <p>A macOS app that monitors the network path to many hosts, as PingPlotter does: latency and loss for each hop, route changes, and history for 30 days. It can also run the trace from Linux and Windows hosts over SSH, so you can compare the same path from different places.</p>
-      <span class="host">github.com/hniska/hoptrace →</span>
-    </a>
-    <a class="card" href="https://github.com/hniska/record-meeting-public">
-      <span class="emoji" aria-hidden="true">🎙️</span>
-      <h3>RecordMeeting <span class="tag">EN</span></h3>
-      <p>A macOS menu bar app that records your microphone and the sound of the call, then makes a transcript with a name for each speaker. One click sends the transcript to Claude or ChatGPT. With Claude Code it writes meeting notes and finds the decisions, actions and risks. You can edit all the prompts. You build it from the source code.</p>
-      <span class="host">github.com/hniska/record-meeting-public →</span>
-    </a>
-    <a class="card" href="https://github.com/hniska/dayblink">
-      <span class="emoji" aria-hidden="true">🗓️</span>
-      <h3>Dayblink <span class="tag">EN</span></h3>
-      <p>A keyboard-first daily planner for macOS. Push ⌥⌘D in any app, and a small panel shows the events of the day from Google Calendar and the tasks from Google Tasks. You can complete and add tasks without the mouse. I missed the old Fantastical, so I made this. You build it from the source code.</p>
-      <span class="host">github.com/hniska/dayblink →</span>
-    </a>
-    <a class="card" href="https://github.com/hniska/sms-backup">
-      <span class="emoji" aria-hidden="true">💬</span>
-      <h3>SMS Backup <span class="tag">EN</span></h3>
-      <p>An Android app that copies your SMS and MMS to a label in Gmail, with one thread for each conversation, and writes each phone call as an event in your calendar. It does again the two parts of SMS Backup+ that I used, with the current Google APIs. You build it from the source code.</p>
-      <span class="host">github.com/hniska/sms-backup →</span>
-    </a>
-  </div>
+  <ul class="list">
+      <li>
+        <h3><a href="https://github.com/hniska/audio-geolocation-public">Audio geolocation</a></h3>
+        <p>Find where a sound recording was made from the Doppler curves of passing aircraft and public ADS-B flight tracks. A replication of colsto's video.</p>
+      </li>
+      <li>
+        <h3><a href="https://github.com/hniska/smhi-esp32-display">SMHI weather panel</a> <span class="lang">in Swedish</span></h3>
+        <p>A small ESP32 touch display that shows a 31-hour SMHI meteogram and an hour table. It gets the forecast from the SMHI MCP server below.</p>
+      </li>
+      <li>
+        <h3><a href="https://github.com/hniska/hoptrace">HopTrace</a></h3>
+        <p>A macOS app that monitors the network path to many hosts, as PingPlotter does: latency and loss for each hop, route changes, and history for 30 days. It can also run the trace from Linux and Windows hosts over SSH, so you can compare the same path from different places.</p>
+      </li>
+      <li>
+        <h3><a href="https://github.com/hniska/record-meeting-public">RecordMeeting</a></h3>
+        <p>A macOS menu bar app that records your microphone and the sound of the call, then makes a transcript with a name for each speaker. One click sends the transcript to Claude or ChatGPT. With Claude Code it writes meeting notes and finds the decisions, actions and risks. You can edit all the prompts. You build it from the source code.</p>
+      </li>
+      <li>
+        <h3><a href="https://github.com/hniska/dayblink">Dayblink</a></h3>
+        <p>A keyboard-first daily planner for macOS. Push ⌥⌘D in any app, and a small panel shows the events of the day from Google Calendar and the tasks from Google Tasks. You can complete and add tasks without the mouse. I missed the old Fantastical, so I made this. You build it from the source code.</p>
+      </li>
+      <li>
+        <h3><a href="https://github.com/hniska/sms-backup">SMS Backup</a></h3>
+        <p>An Android app that copies your SMS and MMS to a label in Gmail, with one thread for each conversation, and writes each phone call as an event in your calendar. It does again the two parts of SMS Backup+ that I used, with the current Google APIs. You build it from the source code.</p>
+      </li>
+  </ul>
 
   <h2>For AI assistants</h2>
   <p class="section-note">MCP servers that give Claude and other AI assistants live Swedish data. Add the address as a remote MCP server in your client.</p>
-  <div class="grid">
-    <div class="card mcp">
-      <h3>Trafikverket MCP</h3>
-      <p>Road weather stations, traffic cameras, accidents, road works and road conditions from Trafikverket.</p>
-      <div class="endpoint">
-        <code>https://trafikverket-mcp-worker.hakan-3a6.workers.dev/mcp</code>
-        <button type="button" data-copy>Copy</button>
-      </div>
-    </div>
-    <div class="card mcp">
-      <h3>SMHI MCP</h3>
-      <p>Weather observations and forecasts for all of Sweden from SMHI, with station search.</p>
-      <div class="endpoint">
-        <code>https://smhi-mcp.hakan-3a6.workers.dev/mcp</code>
-        <button type="button" data-copy>Copy</button>
-      </div>
-    </div>
-  </div>
+  <ul class="list">
+      <li>
+        <h3>Trafikverket MCP</h3>
+        <p>Road weather stations, traffic cameras, accidents, road works and road conditions from Trafikverket.</p>
+        <div class="endpoint"><code>https://trafikverket-mcp-worker.hakan-3a6.workers.dev/mcp</code><button type="button" data-copy>Copy</button></div>
+      </li>
+      <li>
+        <h3>SMHI MCP</h3>
+        <p>Weather observations and forecasts for all of Sweden from SMHI, with station search.</p>
+        <div class="endpoint"><code>https://smhi-mcp.hakan-3a6.workers.dev/mcp</code><button type="button" data-copy>Copy</button></div>
+      </li>
+  </ul>
 
-  <footer>Made by Håkan Niska in Skellefteå. Runs on Cloudflare. Contact: <span class="contact" data-u="nakah" data-d="moc.aksin">hakan (at) niska (dot) com</span></footer>
+  <footer>Made by Håkan Niska in Skellefteå. Contact: <span class="contact" data-u="nakah" data-d="moc.aksin">hakan (at) niska (dot) com</span></footer>
 </main>
 <script>
   document.querySelectorAll("[data-copy]").forEach(function (button) {
