@@ -18,7 +18,7 @@ export const CODE_SHOTS = [
   { name: "smhi-esp32-display", repo: "smhi-esp32-display", path: "docs/images/meteogram-wet.png", crop: { x: 0, y: 3, width: 660, height: 495 } },
   { name: "hoptrace", repo: "hoptrace", path: "docs/screenshots/compare.png", crop: { x: 296, y: 748, width: 600, height: 450 } },
   { name: "record-meeting", repo: "record-meeting-public", path: "docs/screenshots/transcript.png", crop: { x: 270, y: 30, width: 480, height: 360 } },
-  { name: "dayblink", repo: "dayblink", path: "docs/images/agenda.png", crop: { x: 112, y: 530, width: 880, height: 660 } },
+  { name: "dayblink", repo: "dayblink", path: "docs/images/agenda.png", crop: { x: 132, y: 76, width: 840, height: 630 } },
   { name: "sms-backup", repo: "sms-backup", path: "docs/images/home-light.png", crop: { x: 0, y: 56, width: 404, height: 303 } },
 ];
 

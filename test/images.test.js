@@ -100,3 +100,11 @@ test("each code project row has a 4:3 thumbnail from its GitHub README", async (
   }
   assert.equal(CODE_SHOTS.length, 6);
 });
+
+test("the Dayblink thumbnail shows the month calendar, not the task list", async () => {
+  const { CODE_SHOTS } = await import("../scripts/code_images.mjs");
+  const { crop } = CODE_SHOTS.find((s) => s.name === "dayblink");
+  // In docs/images/agenda.png the calendar is at y 75 to 515 and the tasks start at y 1060.
+  assert.ok(crop.y <= 100, "crop starts below the top of the calendar");
+  assert.ok(crop.y + crop.height <= 760, "crop goes down into the day list and tasks");
+});
